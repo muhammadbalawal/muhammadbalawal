@@ -7,8 +7,23 @@
 
 ### Wins
 
-- **1st:** JACHacks 2025, MariHacks 2026
-- **2nd:** McGill CodeJam 2025, MariHacks 2025
-- **3rd:** SoonHacks #2 2026
-- **Category prizes:** Best Agentic AI (CUSEC 2026), Best AI Project (cuHacking 2026), Best Design (MariHacks 2026), Biology Track (Hack 2 the Future 2026), ElevenLabs (JACHacks and MariHacks 2026)
-- **Kaggle:** silver medal, top 5% of 10,148 teams
+| Award | Hackathon |
+| --- | --- |
+| **🥇 1st place** | JACHacks 2025 |
+| **🥈 2nd place** | McGill CodeJam 2025 |
+| **🥈 2nd place** | MariHacks 2025 |
+| **🥉 3rd place** | SoonHacks #2 2026 |
+| **Best AI Project** | cuHacking 2026 |
+| **Best Agentic AI** | CUSEC 2026 |
+| **Biology Track Winner** | Hack 2 the Future 2026 |
+| **ElevenLabs Award** | JACHacks 2026 |
+| **Finalist** | HackAI x Stan 2026 |
+| **Honorable Mention** | DawsHacks 2025 |
+
+### Kaggle
+
+| Award | Competition |
+| --- | --- |
+| **🥈 Silver medal, top 5% of 10,148 teams** | Kaggriculture |
+| **Top 5% of 3,768 teams** | Predicting Credit Card Fraud |
+| **Top 9% of 3,022 teams** | Predicting F1 Pit Stops |
