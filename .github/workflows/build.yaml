@@ -6,12 +6,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
         with:
           fetch-depth: 1
-          token: ${{ secrets.ACCESS_TOKEN }}
       - name: Get Python 3.13
         uses: actions/setup-python@v4
         with:
