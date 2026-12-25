@@ -215,7 +215,11 @@ def loc_query(owner_affiliation, comment_size=0, force_cache=False, cursor=None,
         edges += request.json()['data']['user']['repositories']['edges']
         return loc_query(owner_affiliation, comment_size, force_cache, request.json()['data']['user']['repositories']['pageInfo']['endCursor'], edges)
     else:
-        return cache_builder(edges + request.json()['data']['user']['repositories']['edges'], comment_size, force_cache)
+        edges = edges + request.json()['data']['user']['repositories']['edges']
+        # GitHub lists private repositories of other owners that ACCESS_TOKEN cannot read as empty nodes
+        readable = [edge for edge in edges if edge['node'] is not None]
+        print('Repositories read:', len(readable), '| skipped (no access):', len(edges) - len(readable))
+        return cache_builder(readable, comment_size, force_cache)
 
 
 def cache_builder(edges, comment_size, force_cache, loc_add=0, loc_del=0):
