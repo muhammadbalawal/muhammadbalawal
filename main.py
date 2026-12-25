@@ -99,7 +99,14 @@ def graph_repos_stars(count_type, owner_affiliation, cursor=None, add_loc=0, del
         if count_type == 'repos':
             return request.json()['data']['user']['repositories']['totalCount']
         elif count_type == 'stars':
-            return stars_counter(request.json()['data']['user']['repositories']['edges'])
+            repositories = request.json()['data']['user']['repositories']
+            if any(edge['node'] is None for edge in repositories['edges']):
+                messages = {error['message'] for error in request.json().get('errors', [])}
+                raise Exception('graph_repos_stars() could not read every repository. Check the ACCESS_TOKEN permissions.', messages)
+            stars = stars_counter(repositories['edges'])
+            if repositories['pageInfo']['hasNextPage']:
+                stars += graph_repos_stars(count_type, owner_affiliation, repositories['pageInfo']['endCursor'])
+            return stars
 
 
 def recursive_loc(owner, repo_name, data, cache_comment, addition_total=0, deletion_total=0, my_commits=0, cursor=None):
@@ -311,23 +318,22 @@ def stars_counter(data):
     return total_stars
 
 
-def svg_overwrite(filename, age_data, commit_data, star_data, repo_data, contrib_data, follower_data, loc_data):
+def svg_overwrite(filename, age_data, commit_data, star_data, repo_data, contrib_data, follower_data):
     """
-    Parse SVG files and update elements with my age, commits, stars, repositories, and lines written
+    Parse SVG files and update elements with my age, commits, stars, repositories, followers, and the update date
     """
     tree = etree.parse(filename)
     root = tree.getroot()
 
     justify_format(root, 'age_data', age_data, 49)
     
-    justify_format(root, 'commit_data', commit_data, 22)
+    justify_format(root, 'commit_data', commit_data, 23)
     justify_format(root, 'star_data', star_data, 14)
     justify_format(root, 'repo_data', repo_data, 6)
     justify_format(root, 'contrib_data', contrib_data)
     justify_format(root, 'follower_data', follower_data, 10)
-    justify_format(root, 'loc_data', loc_data[2], 9)
-    justify_format(root, 'loc_add', loc_data[0])
-    justify_format(root, 'loc_del', loc_data[1], 7)
+    today = datetime.datetime.today()
+    find_and_replace(root, 'update_data', f"updated {today.strftime('%b')} {today.day}")
     tree.write(filename, encoding='utf-8', xml_declaration=True)
 
 
@@ -453,15 +459,11 @@ if __name__ == '__main__':
 
     if OWNER_ID == {'id': 'U_kgDOCWwmXg'}: 
         archived_data = add_archive()
-        for index in range(len(total_loc)-1):
-            total_loc[index] += archived_data[index]
         contrib_data += archived_data[-1]
         commit_data += int(archived_data[-2])
 
-    for index in range(len(total_loc)-1): total_loc[index] = '{:,}'.format(total_loc[index])
-
-    svg_overwrite('dark_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
-    svg_overwrite('light_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data, total_loc[:-1])
+    svg_overwrite('dark_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data)
+    svg_overwrite('light_mode.svg', age_data, commit_data, star_data, repo_data, contrib_data, follower_data)
 
     print('\033[F\033[F\033[F\033[F\033[F\033[F\033[F\033[F',
         '{:<21}'.format('Total function time:'), '{:>11}'.format('%.4f' % (user_time + age_time + loc_time + commit_time + star_time + repo_time + contrib_time)),

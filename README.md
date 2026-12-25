@@ -1,18 +1,14 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/muhammadbalawal/muhammadbalawal/main/dark_mode.svg">
-  
-  <img alt="Muhammad Balawal's GitHub Stats" src="https://raw.githubusercontent.com/muhammadbalawal/muhammadbalawal/main/light_mode.svg">
-</picture>
+<a href="https://balawal.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/muhammadbalawal/muhammadbalawal/main/dark_mode.svg">
+    <img alt="Muhammad Balawal's GitHub Stats" src="https://raw.githubusercontent.com/muhammadbalawal/muhammadbalawal/main/light_mode.svg">
+  </picture>
+</a>
 
-## Hackathon Wins
+### Wins
 
--   **First Place** - JACHacks 2025
--   **First Place** - MariHacks 2026
--   **Second Place** - McGill CodeJam 2025
--   **Second Place** - MariHacks 2025
--   **Best Agentic AI** - CUSEC 2026
--   **Best Design** - MariHacks 2026
--   **Best AI Project** - CUHacking 2026
--   **11labs** - JACHacks 2026
--   **11labs** - MariHacks 2026
--   **Honorable Mention** - DawsHacks 2025
+- **1st:** JACHacks 2025, MariHacks 2026
+- **2nd:** McGill CodeJam 2025, MariHacks 2025
+- **3rd:** SoonHacks #2 2026
+- **Category prizes:** Best Agentic AI (CUSEC 2026), Best AI Project (cuHacking 2026), Best Design (MariHacks 2026), Biology Track (Hack 2 the Future 2026), ElevenLabs (JACHacks and MariHacks 2026)
+- **Kaggle:** silver medal, top 5% of 10,148 teams
