@@ -72,7 +72,7 @@ text, tspan {white-space: pre;}
 </g>
 <text x="390" y="30" fill="#c9d1d9">balawal ----------------------------------------------------</text>
 <text x="390" y="50" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">macOS, Arch Linux, Windows 11</tspan></text>
-<text x="390" y="70" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ....................... </tspan><tspan class="value" id="age_data">21 years, 3 months, 6 days</tspan></text>
+<text x="390" y="70" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ....................... </tspan><tspan class="value" id="age_data">21 years, 3 months, 7 days</tspan></text>
 <text x="390" y="90" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> .............. </tspan><tspan class="value">Member of Technical Staff @ Backboard</tspan></text>
 <text x="390" y="110" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Languages</tspan>:<tspan class="cc"> ......... </tspan><tspan class="value">Python, TypeScript, Kotlin, C#, Swift</tspan></text>
 <text x="390" y="130" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Hobbies</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">Hackathons, Movies, Skating</tspan></text>
@@ -80,7 +80,7 @@ text, tspan {white-space: pre;}
 <text x="390" y="190" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Website</tspan>:<tspan class="cc"> ..................................... </tspan><tspan class="value">balawal.com</tspan></text>
 <text x="390" y="210" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ..................................... </tspan><tspan class="value">in/balawal</tspan></text>
 <text x="390" y="250" fill="#c9d1d9">- GitHub Stats ---------------------------------------------</text>
-<text x="390" y="270" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> ... </tspan><tspan class="value" id="repo_data">112</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">195</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> ............ </tspan><tspan class="value" id="star_data">53</tspan></text>
-<text x="390" y="290" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc" id="commit_data_dots"> .................. </tspan><tspan class="value" id="commit_data">3,119</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ........ </tspan><tspan class="value" id="follower_data">15</tspan></text>
-<text x="966" y="310" text-anchor="end" font-size="12px" class="cc" id="update_data">updated Dec 24</text>
+<text x="390" y="270" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc" id="repo_data_dots"> ... </tspan><tspan class="value" id="repo_data">112</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value" id="contrib_data">126</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc" id="star_data_dots"> ............ </tspan><tspan class="value" id="star_data">53</tspan></text>
+<text x="390" y="290" fill="#c9d1d9"><tspan class="cc">. </tspan><tspan class="key">Commits</tspan>:<tspan class="cc" id="commit_data_dots"> .................. </tspan><tspan class="value" id="commit_data">1,478</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc" id="follower_data_dots"> ........ </tspan><tspan class="value" id="follower_data">15</tspan></text>
+<text x="966" y="310" text-anchor="end" font-size="12px" class="cc" id="update_data">updated Dec 25</text>
 </svg>
