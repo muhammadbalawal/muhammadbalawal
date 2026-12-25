@@ -46,6 +46,14 @@ def simple_request(func_name, query, variables):
     raise Exception(func_name, ' has failed with a', request.status_code, request.text, QUERY_COUNT)
 
 
+def readable_edges(edges):
+    """
+    Drops the empty entries GitHub returns for repositories that ACCESS_TOKEN cannot read,
+    such as private repositories of other owners
+    """
+    return [edge for edge in edges if edge and edge['node']]
+
+
 def graph_commits(start_date, end_date):
     """
     Uses GitHub's GraphQL v4 API to return my total commit count
@@ -100,7 +108,7 @@ def graph_repos_stars(count_type, owner_affiliation, cursor=None, add_loc=0, del
             return request.json()['data']['user']['repositories']['totalCount']
         elif count_type == 'stars':
             repositories = request.json()['data']['user']['repositories']
-            if any(edge['node'] is None for edge in repositories['edges']):
+            if len(readable_edges(repositories['edges'])) < len(repositories['edges']):
                 messages = {error['message'] for error in request.json().get('errors', [])}
                 raise Exception('graph_repos_stars() could not read every repository. Check the ACCESS_TOKEN permissions.', messages)
             stars = stars_counter(repositories['edges'])
@@ -216,9 +224,9 @@ def loc_query(owner_affiliation, comment_size=0, force_cache=False, cursor=None,
         return loc_query(owner_affiliation, comment_size, force_cache, request.json()['data']['user']['repositories']['pageInfo']['endCursor'], edges)
     else:
         edges = edges + request.json()['data']['user']['repositories']['edges']
-        # GitHub lists private repositories of other owners that ACCESS_TOKEN cannot read as empty nodes
-        readable = [edge for edge in edges if edge['node'] is not None]
-        print('Repositories read:', len(readable), '| skipped (no access):', len(edges) - len(readable))
+        readable = readable_edges(edges)
+        print('Repositories read:', len(readable), '| skipped (no access):', len(edges) - len(readable),
+            '| reason:', {error.get('type') for error in request.json().get('errors', [])} or 'none given')
         return cache_builder(readable, comment_size, force_cache)
 
 
