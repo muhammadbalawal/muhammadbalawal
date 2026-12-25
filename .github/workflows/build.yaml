@@ -12,10 +12,10 @@ jobs:
         with:
           fetch-depth: 1
           token: ${{ secrets.ACCESS_TOKEN }}
-      - name: Get Python 3.8
+      - name: Get Python 3.13
         uses: actions/setup-python@v4
         with:
-          python-version: '3.8'
+          python-version: '3.13'
       - name: Configure pip cache
         uses: actions/cache@v4
         with:
