@@ -108,10 +108,11 @@ def graph_repos_stars(count_type, owner_affiliation, cursor=None, add_loc=0, del
             return request.json()['data']['user']['repositories']['totalCount']
         elif count_type == 'stars':
             repositories = request.json()['data']['user']['repositories']
-            if len(readable_edges(repositories['edges'])) < len(repositories['edges']):
+            readable = readable_edges(repositories['edges'])
+            if repositories['edges'] and not readable:
                 messages = {error['message'] for error in request.json().get('errors', [])}
-                raise Exception('graph_repos_stars() could not read every repository. Check the ACCESS_TOKEN permissions.', messages)
-            stars = stars_counter(repositories['edges'])
+                raise Exception('graph_repos_stars() could not read any repositories. Check the ACCESS_TOKEN permissions.', messages)
+            stars = stars_counter(readable)
             if repositories['pageInfo']['hasNextPage']:
                 stars += graph_repos_stars(count_type, owner_affiliation, repositories['pageInfo']['endCursor'])
             return stars
