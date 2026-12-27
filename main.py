@@ -8,6 +8,11 @@ import hashlib
 
 HEADERS = {'authorization': 'token '+ os.environ['ACCESS_TOKEN']}
 USER_NAME = 'muhammadbalawal'
+# SHA-256 of old commit emails that are no longer linked to my GitHub account, so those commits still count as mine
+OLD_EMAIL_HASHES = {
+    'ae0713fccf477b23a97812454a393630710616e55ce11e1a85bccc95bfe70f04',
+    'cf07ebb40cbd8423d5c36ceabff80f94ab272f237f5d4095dd1204b1f45ffc42',
+}
 QUERY_COUNT = {'user_getter': 0, 'follower_getter': 0, 'graph_repos_stars': 0, 'recursive_loc': 0, 'graph_commits': 0, 'loc_query': 0}
 
 
@@ -135,6 +140,7 @@ def recursive_loc(owner, repo_name, data, cache_comment, addition_total=0, delet
                                         committedDate
                                     }
                                     author {
+                                        email
                                         user {
                                             id
                                         }
@@ -165,13 +171,22 @@ def recursive_loc(owner, repo_name, data, cache_comment, addition_total=0, delet
     raise Exception('recursive_loc() has failed with a', request.status_code, request.text, QUERY_COUNT)
 
 
+def is_my_commit(author):
+    """
+    Returns whether a commit is linked to my account, or was made with one of my old emails
+    """
+    if author['user'] is not None:
+        return author['user'] == OWNER_ID
+    return hashlib.sha256((author['email'] or '').lower().encode('utf-8')).hexdigest() in OLD_EMAIL_HASHES
+
+
 def loc_counter_one_repo(owner, repo_name, data, cache_comment, history, addition_total, deletion_total, my_commits):
     """
     Recursively call recursive_loc (since GraphQL can only search 100 commits at a time) 
     only adds the LOC value of commits authored by me
     """
     for node in history['edges']:
-        if node['node']['author']['user'] == OWNER_ID:
+        if is_my_commit(node['node']['author']):
             my_commits += 1
             addition_total += node['node']['additions']
             deletion_total += node['node']['deletions']

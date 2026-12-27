@@ -74,7 +74,7 @@ text, tspan {white-space: pre;}
 <text x="390" y="50" fill="#24292f"><tspan class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">macOS, Arch Linux, Windows 11</tspan></text>
 <text x="390" y="70" fill="#24292f"><tspan class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ....................... </tspan><tspan class="value" id="age_data">21 years, 3 months, 8 days</tspan></text>
 <text x="390" y="90" fill="#24292f"><tspan class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> .............. </tspan><tspan class="value">Member of Technical Staff @ Backboard</tspan></text>
-<text x="390" y="110" fill="#24292f"><tspan class="cc">. </tspan><tspan class="key">Languages</tspan>:<tspan class="cc"> ......... </tspan><tspan class="value">Python, TypeScript, Kotlin, C#, Swift</tspan></text>
+<text x="390" y="110" fill="#24292f"><tspan class="cc">. </tspan><tspan class="key">Languages</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">C++, Python, Java, C#, Kotlin, Swift, TS, JS</tspan></text>
 <text x="390" y="130" fill="#24292f"><tspan class="cc">. </tspan><tspan class="key">Hobbies</tspan>:<tspan class="cc"> ..................... </tspan><tspan class="value">Hackathons, Movies, Skating</tspan></text>
 <text x="390" y="170" fill="#24292f">- Contact --------------------------------------------------</text>
 <text x="390" y="190" fill="#24292f"><tspan class="cc">. </tspan><tspan class="key">Website</tspan>:<tspan class="cc"> ..................................... </tspan><tspan class="value">balawal.com</tspan></text>
